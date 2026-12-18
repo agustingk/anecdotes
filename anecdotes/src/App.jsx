@@ -1,7 +1,9 @@
 import { useState } from 'react'
 import Button from './Button'
+import Anecdote from './Anecdote'
 
 const App = () => {
+
   const anecdotes = [
     'If it hurts, do it more often.',
     'Adding manpower to a late software project makes it later!',
@@ -13,7 +15,15 @@ const App = () => {
     'The only way to go fast, is to go well.'
   ]
    
+  const [votes, setVotes] = useState([0,0,0,0,0,0,0,0])
+
   const [selected, setSelected] = useState(0)
+
+  const handleVote = (index) =>{
+    const copy = [...votes]
+    copy[index]=copy[index]+1
+    setVotes(copy)
+  }
 
   function getRandomInt(anecdotes) {
     return Math.floor(Math.random() * anecdotes.length)
@@ -25,8 +35,9 @@ const App = () => {
 
   return (
     <div>
-      {anecdotes[selected]}
-      <Button onClick={handleAnecdote}/>
+      <Anecdote anecdotes={anecdotes} selected={selected} votes={votes}/>
+      <Button onClick={handleAnecdote} text='Next anecdote'/>
+      <Button onClick={() => handleVote(selected)} text='vote'/>
     </div>
   )
 }
