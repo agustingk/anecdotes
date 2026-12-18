@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import Button from './Button'
 import Anecdote from './Anecdote'
+import Title from './Title'
+import MostVoted from './MostVoted'
 
 const App = () => {
 
@@ -35,9 +37,14 @@ const App = () => {
 
   return (
     <div>
+      <Title title='Anecdote of the day'/>
+
       <Anecdote anecdotes={anecdotes} selected={selected} votes={votes}/>
       <Button onClick={handleAnecdote} text='Next anecdote'/>
       <Button onClick={() => handleVote(selected)} text='vote'/>
+
+      <Title title='Anecdote with most votes'/>
+      <MostVoted anecdotes={anecdotes} votes={votes}/>
     </div>
   )
 }
